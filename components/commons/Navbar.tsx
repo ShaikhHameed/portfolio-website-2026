@@ -73,14 +73,15 @@ export default function Navbar() {
                     <div className="h-full">
                         <div className="h-full w-full flex flex-col items-end justify-end px-4 py-2">
                             <div className="text-start">
-                                
-                                {/* <h1>Shaikh</h1>
-                            <h2 className="text-8xl font-bolder">Hameed</h2> */}
+                                {/* 
+                                    <h1>Shaikh</h1>
+                                    <h2 className="text-8xl font-bolder">Hameed</h2> 
+                                */}
                             </div>
                         </div>
                     </div>
                     <div>
-                        <div className="px-16 ">
+                        <div className="px-16">
                             <ul className="max-w-lg mx-auto md:ms-auto block pt-16">
                                 <p onClick={closeMenu}>Close Menu</p>
                                 {AboutContent.map((item, index) => (
