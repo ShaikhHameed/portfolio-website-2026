@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+:root {
+    --cl-bg: #1F1F1F;
+    --cl-txt: #FFFFFF;
+    --cl-thm-blue: #247BFF;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+    color: var(--cl-txt);
+    background-color: var(--cl-bg);
+}
+
+.container {
+    margin: auto;
+}
+
+
+
+
+
+
+/* Loading  */
+.loader-container {
+    height: 100svh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 150000;
+    background: var(--cl-bg);
+}
+
+.loader-control {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--cl-txt);
+    font-size: 1.4rem;
+    font-weight: 100;
+}
+
+.Loading-container {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+    font-size: 6rem;
+    color: var(--cl-thm-blue);
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: -0.6rem;
+}
+
+/* Loading  */
+
+
+
+
+/* Banner */
+.hero-container {
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+}
+
+.hero-name{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    margin-bottom: 12svh;
+    z-index: 500;
+    width: 100%;
+    max-width: 50svw;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: clamp(1.2rem, 3svw + 1rem, 10rem);
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+.hero-name-line-control{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    justify-content: center;
+}
+.hero-name-line-control:nth-child(1){
+    gap:10rem
+} 
+
+
+
+.hero-profession {
+    font-size: clamp(1rem, 2.5vw + 0.5rem, 2rem);
+    line-height: calc(1rem + 0.5rem);
+    line-height: 1;
+    font-weight: 100;
+    text-align: left;
+    text-transform: uppercase;
+    word-spacing: 0.5rem;
+}
+
+.hero-profession span {
+    display: block;
+}
+
+.hero-location span{
+    display: block;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.hero-location span:nth-child(1){
+    font-size: clamp(0.8rem, 1.5vw + 0.1rem, 1.1rem);
+}
+.hero-location span:nth-child(2){
+    font-size: clamp(12px, 1.5vw + 0.1rem, 0.4rem);
+}
+
+.prof-control{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-height: 70svh;
+    height: 100svh;
+}
+/* Banner */
