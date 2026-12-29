@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Oswald } from 'next/font/google';
+import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
-import MenuContextProvider from "./context/menu/menuContext";
-import Navbar from "@/components/commons/Navbar";
-import Footer from "@/components/commons/Footer";
+import BlurComponent from "@/components/blur/BlurComponent";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const OswaldFont = Oswald({
+  subsets: ['latin'],
+  variable: '--font-oswald', // Optional: for CSS variables / Tailwind
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const BebasFont = Bebas_Neue({ subsets: ['latin'], weight: '400',variable: '--font-bebas', });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -24,14 +20,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${OswaldFont.variable} ${BebasFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <MenuContextProvider>
-          <Navbar/>
-          {children}
-          <Footer/>
-        </MenuContextProvider>
+        {children}
+        <BlurComponent/>
       </body>
     </html>
   );

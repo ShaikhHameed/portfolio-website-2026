@@ -1,5 +1,5 @@
 'use client';
-import { useMenu } from "@/app/context/menu/menuContext";
+import { useMenu } from "@/app/context/old-menu/menuContext";
 import styles from './nav.module.css';
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";

@@ -1,0 +1,35 @@
+.loader_container {
+    height: 100svh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 150000;
+    background: var(--cl-bg);
+}
+
+.loader_control {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--cl-txt);
+    font-size:clamp(1rem,4vw,2rem);
+    font-weight: 100;
+}
+
+.Loading_container {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+    font-size: 6rem;
+    color: var(--cl-thm-blue);
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: -0.6rem;
+}

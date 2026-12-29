@@ -1,9 +1,10 @@
+import WorkComponent from "@/components/work/WorkComponent";
 
 
 export default function WorkPage(){
     return (
         <>
-            <h1>Work</h1>
+           <WorkComponent/>
         </>
     )
 }

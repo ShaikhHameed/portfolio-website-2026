@@ -1,17 +1,22 @@
 'use client';
-import Link from "next/link";
-import { useMenu } from "./context/menu/menuContext";
+
+import HomeComponent from "@/components/home/HomeComponent";
+import LoaderComponent from "@/components/loader/LoaderComponent";
+import { useEffect, useState } from "react";
 
 export default function Home() {
-  const { open, setOpen } = useMenu();
+  const [loading, setLoading] = useState<boolean>(true);
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 5000);
+  }, []);
 
   return (
     <>
-      <Link href={'/about'}>About Page</Link>
-      <hr/>
-      <h1>Scientists reveal the <strong>Hi</strong></h1>
-      <p>{open ? 'Menu is Open' : 'Menu is Closed'}</p>
-      <button onClick={()=>setOpen(!open)}>Change Menu</button>
+      {loading ? <LoaderComponent /> :
+        <HomeComponent />
+      }
     </>
   );
 }

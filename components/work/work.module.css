@@ -1,0 +1,21 @@
+.card_work{
+    background: rgb(75, 75, 75);
+    border-radius: 14px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 14/7;
+}
+.work_item{
+    margin: 1.8rem 0;
+}
+.work_title{
+    font-size: clamp(1.5rem,4svw,4.8rem);
+    font-weight: 200;
+    line-height: 1;
+}
+.work_desc{
+    font-size: clamp(1.2rem,4svw,1.2rem);
+    padding-left: 0;
+    font-weight: 400;
+    opacity: 0.5;
+}

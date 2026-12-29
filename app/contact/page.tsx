@@ -1,9 +1,10 @@
+import ContactComponent from "@/components/contact/ContactComponent";
 
 
 export default function ContactPage(){
     return (
         <>
-            <h1>Contact</h1>
+            <ContactComponent/>
         </>
     )
 }

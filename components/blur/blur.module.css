@@ -1,0 +1,39 @@
+.blur_container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+.blur{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.radial_blur{
+    width: 30svw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: transparent;
+    border: 40px solid white;
+    border-radius: 5000px;
+    filter: blur(50px);
+    z-index: 5;
+}
+
+.colour_blur{
+    width: 70svw;
+    height: auto;
+    aspect-ratio: 1/1;
+    border-radius: 5000px;
+    background: linear-gradient(to bottom, #48ABF2, #C767FF);
+    filter: blur(300px);
+    z-index: 4;
+    opacity: 0.8;
+}
