@@ -12,6 +12,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    perspective: 500px;
 }
 
 .hero_control h1{

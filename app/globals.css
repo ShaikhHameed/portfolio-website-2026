@@ -28,3 +28,21 @@ body {
   color: var(--foreground);
   background-color: var(--background);
 }
+
+.band {
+  position: absolute;
+  z-index: 1;
+  top: 495px;
+  left: -11px;
+  margin: 0;
+  font-weight: 600;
+  color: #B90207;
+  font-size: 170px;
+  letter-spacing: -2px;
+  line-height: 1;
+  transform-style: preserve-3d;
+}
+
+.bandChar {
+  backface-visibility: hidden;
+}

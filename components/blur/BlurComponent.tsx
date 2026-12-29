@@ -29,7 +29,28 @@ export default function BlurComponent() {
             repeatRefresh: true,
             ease: "sine.inOut"
         });
-    }, {});
+    }, {
+        dependencies:[loaded]
+    });
+
+    useGSAP(()=>{
+        if(!loaded) return;
+        gsap.killTweensOf(ColorBlur.current);
+        gsap.to(ColorBlur.current,{
+            scale: () => isHome?gsap.utils.random(0.7, 1):0,
+            duration: isHome?()=>gsap.utils.random(1.5, 2):1,
+            rotation: isHome?() => gsap.utils.random(-360, 360):0,
+            delay:isHome?0:1,
+            opacity:isHome?1:0,
+            overwrite: 'auto',
+            repeat: -1,
+            repeatRefresh: true,
+            ease: "sine.inOut"
+        })
+    },{
+        dependencies:[loaded],
+        revertOnUpdate:true,
+    })
 
     return (
         <>
