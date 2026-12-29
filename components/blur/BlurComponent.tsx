@@ -1,11 +1,44 @@
+'use client';
+import { useGSAP } from '@gsap/react'
 import styles from './blur.module.css'
+import gsap from 'gsap/all'
+import { useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+
+// gsap.registerPlugin()
 
 export default function BlurComponent() {
+    const pathname = usePathname();
+    const isHome = pathname ==='/';
+    const ColorBlur = useRef(null);
+    const WhiteBlue = useRef(null);
+
+    useGSAP(() => {
+        gsap.set(ColorBlur.current, {
+            scale: 0.15
+        });
+        gsap.to(ColorBlur.current, {
+            scale: () => gsap.utils.random(0.1, 0.28),
+            duration: () => gsap.utils.random(0.6, 2.5),
+            rotation: () => gsap.utils.random(-360, 360),
+            repeat: -1,
+            yoyo: true,
+            repeatRefresh: true,
+            ease: "sine.inOut"
+        });
+
+        gsap.to(ColorBlur.current,{
+            scale:isHome?1:0,
+            delay:3,
+        })
+
+    }, {});
+
     return (
         <>
             <div className={styles.blur_container}>
-                <div className={`${styles.radial_blur} ${styles.blur}`}></div>
-                <div className={`${styles.colour_blur} ${styles.blur}`}></div>
+                {/* <div ref={WhiteBlue} className={`${styles.radial_blur} ${styles.blur}`}></div> */}
+                <div ref={ColorBlur} className={`${styles.colour_blur} ${styles.blur}`}></div>
             </div>
         </>
     )

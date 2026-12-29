@@ -28,7 +28,9 @@
     right: 0;
     margin: auto;
     font-size: 6rem;
-    color: var(--cl-thm-blue);
+    /* color: var(--cl-thm-blue); */
+    color: white;
+    opacity: 0.3;
     text-align: center;
     font-weight: 600;
     letter-spacing: -0.6rem;

@@ -3,6 +3,7 @@ import { Oswald } from 'next/font/google';
 import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import BlurComponent from "@/components/blur/BlurComponent";
+import LoadingContextProvider from "./context/loading/LoadingContext";
 
 const OswaldFont = Oswald({
   subsets: ['latin'],
@@ -23,8 +24,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${OswaldFont.variable} ${BebasFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
-        <BlurComponent/>
+        <LoadingContextProvider>
+          {children}
+          <BlurComponent/>
+        </LoadingContextProvider>
       </body>
     </html>
   );
