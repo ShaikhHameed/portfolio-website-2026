@@ -14,12 +14,10 @@ export default function LoadingContextProvider({children}:{children:React.ReactN
     const [loaded,setLoaded] = useState<boolean>(false);
     const [LoadNumber,setLoadNumber] = useState<number>(0);
     useEffect(()=>{
-        countToN(100,8,(num:number)=>{
+        countToN(100,3,(num:number)=>{
             setLoadNumber(num);
             if(num===100){
-                setTimeout(()=>{
-                    setLoaded(true);
-                },1000);
+                setLoaded(true);
             }
         })
     },[]);

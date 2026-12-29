@@ -4,16 +4,19 @@ import styles from './blur.module.css'
 import gsap from 'gsap/all'
 import { useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { useLoading } from '@/app/context/loading/LoadingContext';
 
 // gsap.registerPlugin()
 
 export default function BlurComponent() {
+    const {loaded} = useLoading();
     const pathname = usePathname();
     const isHome = pathname ==='/';
     const ColorBlur = useRef(null);
     const WhiteBlue = useRef(null);
 
     useGSAP(() => {
+        if(loaded) return;
         gsap.set(ColorBlur.current, {
             scale: 0.15
         });
@@ -26,12 +29,6 @@ export default function BlurComponent() {
             repeatRefresh: true,
             ease: "sine.inOut"
         });
-
-        gsap.to(ColorBlur.current,{
-            scale:isHome?1:0,
-            delay:3,
-        })
-
     }, {});
 
     return (

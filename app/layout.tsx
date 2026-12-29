@@ -4,13 +4,14 @@ import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import BlurComponent from "@/components/blur/BlurComponent";
 import LoadingContextProvider from "./context/loading/LoadingContext";
+import GlobalLoaderComponent from "@/components/GlobalLoaderComponent";
 
 const OswaldFont = Oswald({
   subsets: ['latin'],
   variable: '--font-oswald', // Optional: for CSS variables / Tailwind
 });
 
-const BebasFont = Bebas_Neue({ subsets: ['latin'], weight: '400',variable: '--font-bebas', });
+const BebasFont = Bebas_Neue({ subsets: ['latin'], weight: '400', variable: '--font-bebas', });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LoadingContextProvider>
-          {children}
-          <BlurComponent/>
+          <GlobalLoaderComponent>
+            {children}
+          </GlobalLoaderComponent>
+          <BlurComponent />
         </LoadingContextProvider>
+        
       </body>
     </html>
   );
