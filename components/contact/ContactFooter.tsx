@@ -13,8 +13,8 @@ export default function ContactFooter(){
     const {count} = useClick();
 
     useGSAP(()=>{
-        gsap.fromTo(ContactFooter.current,{opacity:0},{opacity:1, duration:1.5, ease:"power4.inOut"});
-        gsap.fromTo(ContactBlur.current,{opacity:0,},{opacity:1, duration:1.5, delay:2, ease:"power4.inOut"});
+        gsap.fromTo(ContactFooter.current,{opacity:0},{opacity:1, duration:1.5, delay:2, ease:"power4.inOut"});
+        gsap.fromTo(ContactBlur.current,{opacity:0,},{opacity:1, duration:1.5, delay:3, ease:"power4.inOut"});
     },{dependencies:[count], revertOnUpdate:true});
     
     return (
