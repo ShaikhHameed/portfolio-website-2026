@@ -29,12 +29,12 @@
 }
 
 .colour_blur {
-    width: 70svw;
+    width: 30svw;
     height: auto;
     aspect-ratio: 1/1;
     border-radius: 5000px;
     background: linear-gradient(to bottom, #48ABF2, #C767FF);
-    filter: blur(300px);
+    filter: blur(140px);
     z-index: 4;
     opacity: 0.8;
     -webkit-font-smoothing: antialiased;

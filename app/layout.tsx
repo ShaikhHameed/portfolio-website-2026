@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </GlobalLoaderComponent>
           </ClickContextProvider>
-          {/* <BlurComponent /> */}
+          <BlurComponent />
         </LoadingContextProvider>
         <ResumeDownloadButton />
 
