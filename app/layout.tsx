@@ -7,6 +7,7 @@ import LoadingContextProvider from "./context/loading/LoadingContext";
 import GlobalLoaderComponent from "@/components/GlobalLoaderComponent";
 import ResumeDownloadButton from "@/components/commons/resume/ResumeDownloadButton";
 import ClickContextProvider from "./context/test/ClickTestContext";
+import Menu from "@/components/commons/menu/Menu";
 
 const OswaldFont = Oswald({
   subsets: ['latin'],
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${OswaldFont.variable} ${BebasFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Menu/>
         <LoadingContextProvider>
           <ClickContextProvider>
             <GlobalLoaderComponent>

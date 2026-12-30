@@ -1,0 +1,46 @@
+.menu_btn{
+    font-size:clamp(0.9rem, 4svw, 1.4rem);
+    position: fixed;
+    top:5svh;
+    right:2svw;
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    z-index: 5000;
+}
+
+.menu_btn::before{
+    content:"";
+    width: 20px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.452);
+    position: absolute;
+    right: calc(100% + 8px);
+    top:0;
+    bottom: 0;
+    margin: auto;
+    border-radius: 15px;
+}
+
+.menu_box{
+    position: fixed;
+    top: calc(5svh + 2.5rem);
+    right:2svw;
+    width: 100%;
+    max-width: 360px;
+    min-height: 450px;
+    border-radius: 1rem;
+    background: white;
+    transform-origin: top right;
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.9, -0.01, 0.11, 1.06);
+    z-index: 5000;
+}
+
+.menu_box.open{
+    opacity: 1;
+    pointer-events:all;
+    transform: scale(1);
+}
