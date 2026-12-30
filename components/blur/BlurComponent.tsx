@@ -52,7 +52,7 @@ export default function BlurComponent() {
         revertOnUpdate:true,
     })
 
-    return (
+    return null; (
         <>
             <div className={styles.blur_container}>
                 {/* <div ref={WhiteBlue} className={`${styles.radial_blur} ${styles.blur}`}></div> */}

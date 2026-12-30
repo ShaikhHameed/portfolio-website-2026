@@ -1,11 +1,11 @@
-.hero_banner{
+.hero_banner {
     height: 100svh;
     width: 100%;
     min-height: 100svh;
     overflow: hidden;
 }
 
-.hero_control{
+.hero_control {
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -15,7 +15,7 @@
     perspective: 500px;
 }
 
-.hero_control h1{
+.hero_control h1 {
     order: 2;
     font-size: clamp(1.8rem, 8svw, 6.5rem);
     text-transform: uppercase;
@@ -23,30 +23,43 @@
     line-height: 1;
 }
 
-.hero_control h2{
+.hero_control h2 {
     order: 1;
     font-weight: 300;
-    font-size: clamp(1rem,4svw,2rem);
+    font-size: clamp(1rem, 4svw, 2rem);
     line-height: 1;
     text-transform: uppercase;
 }
 
-.hero_location_container{
+.hero_location_container {
     position: absolute;
     bottom: 5svh;
     left: 2svw;
 }
 
-.hero_location span{
+.hero_location span {
     display: block;
     text-transform: uppercase;
     line-height: 1.1;
 }
 
-.hero_location span:nth-child(1){
+.hero_location .location_lg {
     font-size: clamp(0.8rem, 1.5vw + 0.1rem, 1.2rem);
 }
-.hero_location span:nth-child(2){
+
+.hero_location .location_sm {
     font-size: clamp(12px, 1.5vw + 0.1rem, 0.4rem);
     font-weight: 300;
+}
+
+.hero_title {
+    overflow: hidden;
+    line-height: 1;
+}
+
+.hero_title span {
+    display:block;
+    transform-style: preserve-3d;
+    perspective: 500px;
+
 }
