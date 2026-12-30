@@ -38,7 +38,7 @@ export default function BlurComponent() {
         gsap.killTweensOf(ColorBlur.current);
         gsap.to(ColorBlur.current,{
             scale: () => isHome?gsap.utils.random(0.7, 1):0,
-            duration: isHome?()=>gsap.utils.random(1.5, 2):1,
+            duration: isHome?()=>gsap.utils.random(1.5, 2):0.5,
             rotation: isHome?() => gsap.utils.random(-360, 360):0,
             delay:isHome?0:1,
             opacity:isHome?1:0,
@@ -52,7 +52,7 @@ export default function BlurComponent() {
         revertOnUpdate:true,
     })
 
-    return null; (
+    return (
         <>
             <div className={styles.blur_container}>
                 {/* <div ref={WhiteBlue} className={`${styles.radial_blur} ${styles.blur}`}></div> */}

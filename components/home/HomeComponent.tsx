@@ -9,9 +9,9 @@ gsap.registerPlugin(SplitText, MotionPathPlugin);
 export default function HomeComponent() {
     const [count, setCount] = useState<number>(0);
 
-    const BannerTitle = useRef(null);
-    const BannerSubtitle = useRef(null);
-    const LocationElm = useRef([]);
+    const BannerTitle = useRef<HTMLHeadingElement>(null);
+    const BannerSubtitle = useRef<HTMLHeadingElement>(null);
+    const LocationElm = useRef<(HTMLSpanElement|null)[]>([]);
 
     useEffect(() => {
         const handleClick = () => {
@@ -81,7 +81,7 @@ export default function HomeComponent() {
             ease: "circ.inOut",
         });
 
-        gsap.fromTo(LocationElm.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power4.inOut', duration: 1.5, stagger: 0.1, delay: 2 });
+        gsap.fromTo(LocationElm.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power4.inOut', duration: 1.5, stagger: 0.1, delay: 1.5 });
                 
 
         return () =>{ HeroWords.revert(); split.revert();};
@@ -99,7 +99,7 @@ export default function HomeComponent() {
                     <div className={`${styles.hero_location} overflow-hidden`}>
                         <span className={styles.location_lg} ref={(el)=>(LocationElm.current[0]=el)}>Mumbai, India</span> 
                         <span className={styles.location_sm} ref={(el)=>(LocationElm.current[1]=el)}>19.182755° N, 72.840157°E</span>
-                        </div>
+                    </div>
                 </div>
             </section>
         </>
