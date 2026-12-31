@@ -1,21 +1,90 @@
-.card_work{
-    background: rgb(75, 75, 75);
-    border-radius: 14px;
+.work_slide_control{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
     width: 100%;
-    height: auto;
-    aspect-ratio: 14/7;
+    height: 100svh;
+    overflow: hidden;
+    cursor: auto !important;
+
 }
+
+/* DO NOT TOUCH THIS  */
 .work_item{
-    margin: 1.8rem 0;
+    position: relative;
+    height: 50svh;
+    max-width: 50svw;
+    width: auto;
+    padding: 0 1.5rem;
+    transform: scale(1);
 }
-.work_title{
-    font-size: clamp(1.5rem,4svw,4.8rem);
+/* DO NOT TOUCH THIS  */
+
+.work_item_ctrl{
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform: scale(1);
+    cursor: pointer;
+    will-change: transform;
+    transition: all 0.5s ease;
+}
+
+.work_item_ctrl:hover{
+    transform: scale(0.95);
+}
+
+.work_box{
+    height: 100%;
+    width: auto;
+    min-width: 400px;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.work_img_box{
+    position: absolute;
+    left: 0;
+    top:0;
+    height: 100%;
+    width: 100%;
+    transition: all 0.5s ease;
+}
+
+.work_item_ctrl:hover .work_img_box{
+    transform: scale(1.15);
+}
+
+.work_img{
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    object-position: center;
+}
+
+.work_item_info{
+    text-align: right;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items:end;
+    justify-content: center;
+    padding: 0.3rem 0;
+    gap: 0.3rem;
+    text-transform: uppercase;
+}
+
+.work_item_info_title{
+    line-height: 1;
+    font-size: clamp(1.2rem, 4svw, 2.1rem);
     font-weight: 200;
+    letter-spacing: 1px;
+}
+
+.work_item_info_stitle{
+    font-weight: 200;
+    font-size: clamp(0.8rem, 4svw, 1rem);
     line-height: 1;
 }
-.work_desc{
-    font-size: clamp(1.2rem,4svw,1.2rem);
-    padding-left: 0;
-    font-weight: 400;
-    opacity: 0.5;
-}
+

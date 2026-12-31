@@ -3,7 +3,10 @@
 :root {
   --foreground: #FFFFFF;
   --background: #0e0e0e;
+  --cl-bg: #0e0e0e;
+  --cl-txt: #FFFFFF;
   --cl-thm-blue: #247BFF;
+  --cl-info-bg: #323232;
 }
 
 @theme inline {

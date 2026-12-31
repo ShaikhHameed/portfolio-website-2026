@@ -1,4 +1,6 @@
-    function horizontalLoop(items:any, config:any) {
+import gsap, {Draggable,InertiaPlugin} from "gsap/all";
+
+export const horizontalLoop = (items:any, config:any)=> {
   let timeline;
   items = gsap.utils.toArray(items);
   config = config || {};
