@@ -10,19 +10,10 @@ gsap.registerPlugin(SplitText);
 export default function ContactComponent() {
     const elemAnimated = useRef<(HTMLSpanElement|null)[]>([]);
     const LetsConnectTitle = useRef<HTMLHeadingElement|null>(null);
-    const [count,setCount] = useState<number>(0);
-
-    useEffect(()=>{
-        const handleClick = ()=>{
-            setCount(prev =>prev+1);
-        }
-        document.addEventListener('click', handleClick);
-        return ()=> document.removeEventListener('click', handleClick);
-    });
 
     useGSAP(()=>{
         if(!elemAnimated.current) return;
-
+ 
         gsap.fromTo(elemAnimated.current,{
             y:100,
             rotateZ:0,
@@ -39,7 +30,7 @@ export default function ContactComponent() {
         if(!LetsConnectTitle.current) return;
         gsap.fromTo(LetsConnectTitle.current,{opacity:0},{opacity:1, duration:2, ease:'power4.inOut', delay:1.2});
 
-    },{dependencies:[count], revertOnUpdate:true});
+    },{});
 
     return (
         <>

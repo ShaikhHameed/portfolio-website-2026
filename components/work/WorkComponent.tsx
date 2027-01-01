@@ -5,11 +5,13 @@ import gsap, { Draggable, InertiaPlugin, Observer } from 'gsap/all';
 import { useGSAP } from '@gsap/react';
 import { useRef, useState } from 'react';
 import WorkInfo from './WorkInfo';
+import { useClick } from '@/app/context/test/ClickTestContext';
 
 gsap.registerPlugin(Draggable, InertiaPlugin, Observer);
 export default function WorkComponent() {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
     const slidesRef = useRef<(HTMLDivElement | null)[]>([]);
+    const workBlur = useRef(null);
     const [openInfo,setOpenInfo] = useState<boolean>(false);
 
     const openworkInfo=()=>{
@@ -19,6 +21,14 @@ export default function WorkComponent() {
     const closeInfo = ()=>{
         setOpenInfo(false);
     }
+
+    useGSAP(()=>{
+        if(!workBlur.current && wrapperRef.current) return;
+
+        gsap.fromTo(wrapperRef.current,{opacity:0,y:150},{opacity:1,y:0,duration:1.5, delay:0.5,ease:"power4.inOut"});
+        gsap.fromTo(workBlur.current,{opacity:0,y:-100},{opacity:1,y:0,duration:1.5,delay:1.5,ease:"power4.inOut"});
+
+    },{});
 
     useGSAP(() => {
         const wrapper = wrapperRef.current;
@@ -92,6 +102,8 @@ export default function WorkComponent() {
 
             </div>
             <WorkInfo open={openInfo} closeInfo={closeInfo}/>
+
+            <div ref={workBlur} className={styles.work_blur}></div>
         </>
     )
 }

@@ -10,7 +10,7 @@
     backdrop-filter: blur(12px);
     background: rgba(255, 255, 255, 0.075);
     z-index: 50;
-    overflow-y: scroll;
+    overflow:hidden;
     opacity: 0;
     pointer-events: none;
     transition: all 0.5s 0.6s ease;
@@ -26,7 +26,6 @@
     position: relative;
     max-height: 89svh;
     height: auto;
-    min-height: 90svh;
     width: 100%;
     max-width: 94svw;
     margin-left: auto;
@@ -39,7 +38,9 @@
     overflow: hidden;   
     transform: translateY(100%);
     transition: all 0.8s ease;
+    overflow-y: scroll;
 }
+
 
 .work_info_container.active .work_info_content_box{
     transform: translateY(0);
@@ -86,5 +87,46 @@
 .info_title{
     font-size: 4.5rem;
     font-weight: 300;
+    line-height: 1;
 }
 
+.info_type{
+    font-size: 1.8rem;
+    line-height: 1;
+    font-weight: 300;
+}
+
+.visit_site{
+    font-size: 1.2rem;
+    line-height: 1;
+    margin-top: 0.5rem;
+    color: grey;
+    width: 100%;
+    cursor: pointer;
+}
+
+.visit_site svg{
+    display: inline-block;
+}
+
+.work_info_content{
+    padding:2.5rem;
+    max-width: 1600px;
+    padding-bottom: 16svh;
+}
+
+.work_info_content p{
+    font-size: 1.54rem;
+    font-weight: 200;
+}
+.work_info_content p + p {
+    margin-top: 1.5em;
+}
+
+.work_info_content p {
+    overflow: visible;
+}
+
+.work_info_content .line {
+    overflow: hidden;
+}

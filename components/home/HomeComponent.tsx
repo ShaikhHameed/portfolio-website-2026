@@ -7,19 +7,10 @@ import gsap, { SplitText, MotionPathPlugin } from 'gsap/all';
 gsap.registerPlugin(SplitText, MotionPathPlugin);
 
 export default function HomeComponent() {
-    const [count, setCount] = useState<number>(0);
 
     const BannerTitle = useRef<HTMLHeadingElement>(null);
     const BannerSubtitle = useRef<HTMLHeadingElement>(null);
     const LocationElm = useRef<(HTMLSpanElement|null)[]>([]);
-
-    useEffect(() => {
-        const handleClick = () => {
-            setCount(prev => prev + 1);
-        }
-        document.addEventListener('click', handleClick);
-        return () => document.removeEventListener('click', handleClick);
-    }, []);
 
     useGSAP(() => {
         if (!BannerTitle.current) return;
@@ -86,7 +77,7 @@ export default function HomeComponent() {
 
         return () =>{ HeroWords.revert(); split.revert();};
 
-    }, { dependencies: [count], revertOnUpdate: true });
+    }, {});
 
     return (
         <>
