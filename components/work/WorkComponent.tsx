@@ -5,21 +5,24 @@ import gsap, { Draggable, InertiaPlugin, Observer } from 'gsap/all';
 import { useGSAP } from '@gsap/react';
 import { useRef, useState } from 'react';
 import WorkInfo from './WorkInfo';
-import { useClick } from '@/app/context/test/ClickTestContext';
+import { workData, WorkDataType } from '@/data/work';
+import Image from 'next/image';
 
 gsap.registerPlugin(Draggable, InertiaPlugin, Observer);
 export default function WorkComponent() {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
     const slidesRef = useRef<(HTMLDivElement | null)[]>([]);
+    const [activeWork,setActiveWork] = useState<WorkDataType|null>(null);
     const workBlur = useRef(null);
     const [openInfo,setOpenInfo] = useState<boolean>(false);
 
-    const openworkInfo=()=>{
-        setOpenInfo(true);
-    }
-
     const closeInfo = ()=>{
         setOpenInfo(false);
+    }
+
+    const openWorkModal =(data:WorkDataType)=>{
+        setOpenInfo(true);
+        setActiveWork(data);
     }
 
     useGSAP(()=>{
@@ -83,25 +86,25 @@ export default function WorkComponent() {
     return (
         <>
             <div ref={wrapperRef} className={styles.work_slide_control}>
-                {[0, 1, 2, 3, 4, 5, 6].map((item, index) => (
-                    <div onClick={openworkInfo} key={item} ref={el => slidesRef.current[index] = el} className={styles.work_item}>
+                {workData.map((item, index) => (
+                    <div onClick={()=>openWorkModal(item)} key={index} ref={el => slidesRef.current[index] = el} className={styles.work_item}>
                         <div className={styles.work_item_ctrl}>
                             <div className={styles.work_box}>
                                 <div className={styles.work_img_box}>
-                                    <img src="https://img.magnific.com/free-photo/3d-abstract-wave-pattern-background_53876-104422.jpg?semt=ais_hybrid&w=740&q=80"
-                                        className={styles.work_img} />
+                                    <Image width={item.image.width} height={item.image.height} src={item.image.src}
+                                        className={styles.work_img} alt='imgae' />
                                 </div>
-                            </div>
+                            </div> 
                             <div className={styles.work_item_info}>
-                                <h2 className={styles.work_item_info_title}>Work One</h2>
-                                <h3 className={styles.work_item_info_stitle}>Full Stack Development</h3>
+                                <h2 className={styles.work_item_info_title}>{item.name}</h2>
+                                <h3 className={styles.work_item_info_stitle}>{item.role}</h3>
                             </div>
                         </div>
                     </div>
                 ))}
 
             </div>
-            <WorkInfo open={openInfo} closeInfo={closeInfo}/>
+            <WorkInfo open={openInfo} closeInfo={closeInfo} data={activeWork}/>
 
             <div ref={workBlur} className={styles.work_blur}></div>
         </>

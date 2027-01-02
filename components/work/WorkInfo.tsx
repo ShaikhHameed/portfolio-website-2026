@@ -6,79 +6,136 @@ import { LuExternalLink } from "react-icons/lu";
 import { useGSAP } from '@gsap/react';
 import gsap, { ScrollTrigger, SplitText } from 'gsap/all';
 import { useRef } from 'react';
+import { WorkDataType } from '@/data/work';
+import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 interface InfoPropsType {
     open: boolean,
-    closeInfo: () => void
+    closeInfo: () => void,
+    data: WorkDataType | null
 }
 
-export default function WorkInfo({ open, closeInfo }: InfoPropsType) {
+export default function WorkInfo({ open, closeInfo, data }: InfoPropsType) {
     const containerRef = useRef<HTMLDivElement>(null);
 
     useGSAP(() => {
         const box = containerRef.current;
         if (!open || !box) return;
 
-        // start from the top on every opening
         box.scrollTop = 0;
 
+        // Smooth wheel scrolling
+        let targetScroll = box.scrollTop;
+
+        const handleWheel = (e: WheelEvent) => {
+            e.preventDefault();
+
+            targetScroll += e.deltaY;
+
+            targetScroll = gsap.utils.clamp(
+                0,
+                box.scrollHeight - box.clientHeight,
+                targetScroll
+            );
+        };
+
+        const smoothScroll = () => {
+            const current = box.scrollTop;
+            const difference = targetScroll - current;
+
+            if (Math.abs(difference) < 0.5) {
+                box.scrollTop = targetScroll;
+                return;
+            }
+
+            box.scrollTop = current + difference * 0.12;
+        };
+
+        box.addEventListener('wheel', handleWheel, { passive: false });
+        gsap.ticker.add(smoothScroll);
+
+        // Title animations
         const titleElements = box.querySelectorAll(
-            `.${styles.info_title}, .${styles.info_type}, .${styles.visit_site}`
+            `.${styles.info_title}, .${styles.info_type}, .${styles.work_technology}, .${styles.visit_site}`
         );
-        const paragraphs = box.querySelectorAll(`.${styles.work_info_content} p`);
+
+        const paragraphs = box.querySelectorAll(
+            `.${styles.work_info_content} p`
+        );
 
         gsap.fromTo(
             titleElements,
             { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.7, stagger: 0.15, delay: 0.3, ease: 'power3.out' }
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                stagger: 0.15,
+                delay: 0.3,
+                ease: 'power3.out'
+            }
         );
 
-        if (!paragraphs.length) return;
+        let splitInstance: ReturnType<typeof SplitText.create> | null = null;
+        let triggers: ScrollTrigger[] = [];
 
-        // hide the paragraphs while the modal is entering
-        gsap.set(paragraphs, { opacity: 0 });
+        if (paragraphs.length) {
+            gsap.set(paragraphs, { opacity: 0 });
 
-        gsap.delayedCall(0.7, () => {
-            let triggers: ScrollTrigger[] = [];
+            gsap.delayedCall(0.7, () => {
+                splitInstance = SplitText.create(paragraphs, {
+                    type: 'lines',
+                    mask: 'lines',
+                    autoSplit: true,
 
-            SplitText.create(paragraphs, {
-                type: 'lines',
-                mask: 'lines',
-                autoSplit: true,
-                onSplit: (self) => {
-                    // remove the old triggers if the text is split again (resize, font load)
-                    triggers.forEach((t) => t.kill());
+                    onSplit: (self) => {
+                        triggers.forEach((t) => t.kill());
 
-                    gsap.set(self.lines, { opacity: 0, y: 20 });
-                    gsap.set(paragraphs, { opacity: 1 });
+                        gsap.set(self.lines, {
+                            opacity: 0,
+                            y: 20
+                        });
 
-                    // each mask wraps one line
-                    const linesOf = (masks: Element[]) => masks.map((m) => m.firstElementChild);
+                        gsap.set(paragraphs, { opacity: 1 });
 
-                    triggers = ScrollTrigger.batch(self.masks, {
-                        scroller: box,
-                        start: 'top bottom-=20',
-                        onEnter: (masks) =>
-                            gsap.to(linesOf(masks), {
-                                opacity: 1,
-                                y: 0,
-                                duration: 0.6,
-                                stagger: 0.1,
-                                ease: 'power3.out',
-                                overwrite: true,
-                            }),
-                    });
-                },
+                        const linesOf = (masks: Element[]) =>
+                            masks.map((m) => m.firstElementChild);
+
+                        triggers = ScrollTrigger.batch(self.masks, {
+                            scroller: box,
+                            start: 'top bottom-=20',
+
+                            onEnter: (masks) => {
+                                gsap.to(linesOf(masks), {
+                                    opacity: 1,
+                                    y: 0,
+                                    duration: 0.6,
+                                    stagger: 0.1,
+                                    ease: 'power3.out',
+                                    overwrite: true
+                                });
+                            }
+                        });
+                    }
+                });
             });
-        });
+        }
+
+        return () => {
+            box.removeEventListener('wheel', handleWheel);
+            gsap.ticker.remove(smoothScroll);
+
+            triggers.forEach((t) => t.kill());
+            splitInstance?.revert();
+        };
+
     }, {
         dependencies: [open],
         scope: containerRef,
         revertOnUpdate: true,
     });
-
 
     return (
         <div
@@ -92,77 +149,46 @@ export default function WorkInfo({ open, closeInfo }: InfoPropsType) {
             >
                 <div className={styles.info_img_tab}>
                     <div className={styles.info_img_title_section}>
-                        <div className={styles.info_title}>Premium Work</div>
-                        <div className={styles.info_type}>Full Stack Development</div>
+                        <div className={styles.info_title}>
+                            {data?.name}
+                        </div>
+
+                        <div className={styles.info_type}>
+                            {data?.domain}
+                        </div>
+
                         <div className={styles.visit_site}>
-                            Visit site <LuExternalLink size={18} />
+                            {data?.link && (
+                                <a href={data.link} target="_blank" rel="noopener noreferrer">
+                                    Visit site <LuExternalLink size={18} />
+                                </a>
+                            )}
                         </div>
                     </div>
 
-                    <img
-                        src="https://img.magnific.com/free-photo/3d-abstract-wave-pattern-background_53876-104422.jpg?semt=ais_hybrid&w=740&q=80"
-                        alt="Premium Work"
-                    />
+                    {data?.image && (
+                        <Image
+                            width={data.image.width}
+                            height={data.image.height}
+                            src={data.image.src}
+                            className={styles.work_img}
+                            alt={data.name || 'Project image'}
+                        />
+                    )}
                 </div>
 
-                <div className={styles.work_info_content}>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                        Recusandae ab quis tempora nesciunt, dolorum minus nemo
-                        ex ea dignissimos suscipit culpa veritatis officia unde
-                        nostrum iusto, cupiditate, provident asperiores repudiandae
-                        illum consequuntur!
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                        Distinctio sunt repellat mollitia blanditiis quis nulla
-                        dolores quia officiis aliquid, modi fugiat veniam eos
-                        provident iure dolorum atque, ad id commodi quo harum
-                        voluptate. Quam dicta similique blanditiis accusamus quo
-                        cupiditate officia impedit harum asperiores doloribus
-                        consequuntur mollitia sit ipsum amet.
-                    </p>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                        Recusandae ab quis tempora nesciunt, dolorum minus nemo
-                        ex ea dignissimos suscipit culpa veritatis officia unde
-                        nostrum iusto, cupiditate, provident asperiores repudiandae
-                        illum consequuntur!
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                        Distinctio sunt repellat mollitia blanditiis quis nulla
-                        dolores quia officiis aliquid, modi fugiat veniam eos
-                        provident iure dolorum atque, ad id commodi quo harum
-                        voluptate. Quam dicta similique blanditiis accusamus quo
-                        cupiditate officia impedit harum asperiores doloribus
-                        consequuntur mollitia sit ipsum amet.
-                    </p>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                        Recusandae ab quis tempora nesciunt, dolorum minus nemo
-                        ex ea dignissimos suscipit culpa veritatis officia unde
-                        nostrum iusto, cupiditate, provident asperiores repudiandae
-                        illum consequuntur!
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                        Distinctio sunt repellat mollitia blanditiis quis nulla
-                        dolores quia officiis aliquid, modi fugiat veniam eos
-                        provident iure dolorum atque, ad id commodi quo harum
-                        voluptate. Quam dicta similique blanditiis accusamus quo
-                        cupiditate officia impedit harum asperiores doloribus
-                        consequuntur mollitia sit ipsum amet.
-                    </p>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                        Recusandae ab quis tempora nesciunt, dolorum minus nemo
-                        ex ea dignissimos suscipit culpa veritatis officia unde
-                        nostrum iusto, cupiditate, provident asperiores repudiandae
-                        illum consequuntur!
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                        Distinctio sunt repellat mollitia blanditiis quis nulla
-                        dolores quia officiis aliquid, modi fugiat veniam eos
-                        provident iure dolorum atque, ad id commodi quo harum
-                        voluptate. Quam dicta similique blanditiis accusamus quo
-                        cupiditate officia impedit harum asperiores doloribus
-                        consequuntur mollitia sit ipsum amet.
-                    </p>
+                <div className={styles.work_technology}>
+                    {data?.technology?.split(',').map((item, index) => (
+                        <span key={index}>{item}</span>
+                    ))}
                 </div>
+
+                <div
+                    className={styles.work_info_content}
+                    dangerouslySetInnerHTML={{
+                        __html: data?.description || ''
+                    }}
+                />
             </div>
         </div>
     );

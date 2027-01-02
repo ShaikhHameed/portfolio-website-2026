@@ -28,10 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${OswaldFont.variable} ${BebasFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Menu/>
+
         <LoadingContextProvider>
           <ClickContextProvider>
             <GlobalLoaderComponent>
+              <Menu />
               {children}
             </GlobalLoaderComponent>
           </ClickContextProvider>

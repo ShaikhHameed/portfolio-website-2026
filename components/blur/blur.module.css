@@ -36,7 +36,8 @@
     background: linear-gradient(to bottom, #48ABF2, #C767FF);
     filter: blur(140px);
     z-index: 4;
-    opacity: 0.8;
+    /* opacity: 0.8; */
+    opacity: 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }

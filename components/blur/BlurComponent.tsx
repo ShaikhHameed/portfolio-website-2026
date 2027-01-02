@@ -21,8 +21,8 @@ export default function BlurComponent() {
             scale: 0.15
         });
         gsap.to(ColorBlur.current, {
-            scale: () => gsap.utils.random(0.4, 0.6),
-            duration: () => gsap.utils.random(0.9, 2.5),
+            scale: () => gsap.utils.random(0.3, 0.5),
+            duration: () => gsap.utils.random(2, 5),
             rotation: () => gsap.utils.random(-360, 360),
             repeat: -1,
             yoyo: true,
@@ -37,7 +37,7 @@ export default function BlurComponent() {
         if(!loaded) return;
         gsap.killTweensOf(ColorBlur.current);
         gsap.to(ColorBlur.current,{
-            scale: () => isHome?gsap.utils.random(0.9, 1.6):0,
+            scale: () => isHome?gsap.utils.random(1, 1.6):0,
             duration: isHome?()=>gsap.utils.random(1.5, 2):0.5,
             rotation: isHome?() => gsap.utils.random(-360, 360):0,
             delay:isHome?1:1,

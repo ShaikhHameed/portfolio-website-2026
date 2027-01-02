@@ -6,7 +6,7 @@
     left: 0;
     overflow: hidden;
     z-index: 150000;
-    background: var(--cl-bg);
+    /* background: var(--cl-bg); */
 }
 
 .loader_control {
