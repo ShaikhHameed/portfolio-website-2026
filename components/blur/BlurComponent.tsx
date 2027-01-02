@@ -1,63 +1,73 @@
 'use client';
-import { useGSAP } from '@gsap/react'
-import styles from './blur.module.css'
-import gsap from 'gsap/all'
 import { useRef } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { useLoading } from '@/app/context/loading/LoadingContext';
+import styles from './blur.module.css';
 
-// gsap.registerPlugin()
+gsap.registerPlugin(useGSAP);
 
 export default function BlurComponent() {
-    const {loaded} = useLoading();
+    const { loaded } = useLoading();
     const pathname = usePathname();
-    const isHome = pathname ==='/';
-    const ColorBlur = useRef(null);
+    const isHome = pathname === '/';
+    const colorBlur = useRef(null);
     const WhiteBlue = useRef(null);
 
     useGSAP(() => {
-        if(loaded) return;
-        gsap.set(ColorBlur.current, {
-            scale: 0.15
-        });
-        gsap.to(ColorBlur.current, {
-            scale: () => gsap.utils.random(0.3, 0.5),
-            duration: () => gsap.utils.random(2, 5),
-            rotation: () => gsap.utils.random(-360, 360),
-            repeat: -1,
-            yoyo: true,
-            repeatRefresh: true,
-            ease: "sine.inOut"
-        });
-    }, {
-        dependencies:[loaded]
-    });
+        const el = colorBlur.current;
+        gsap.killTweensOf(el); // stop whatever was running before
 
-    useGSAP(()=>{
-        if(!loaded) return;
-        gsap.killTweensOf(ColorBlur.current);
-        gsap.to(ColorBlur.current,{
-            scale: () => isHome?gsap.utils.random(1, 1.6):0,
-            duration: isHome?()=>gsap.utils.random(1.5, 2):0.5,
-            rotation: isHome?() => gsap.utils.random(-360, 360):0,
-            delay:isHome?1:1,
-            opacity:isHome?1:0,
-            overwrite: 'auto',
-            repeat: -1,
-            repeatRefresh: true,
-            ease: "sine.inOut"
-        })
-    },{
-        dependencies:[loaded],
-        revertOnUpdate:true,
-    })
+        // 1. Loading animation
+        if (!loaded) {
+            gsap.set(el, { scale: 0.15 });
+            gsap.to(el, {
+                scale: () => gsap.utils.random(0.3, 0.5),
+                rotation: () => gsap.utils.random(-360, 360),
+                duration: () => gsap.utils.random(2, 5),
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+                repeatRefresh: true,
+            });
+            return;
+        }
+
+        // 2. Other pages: scale down and fade out
+        if (!isHome) {
+            gsap.to(el, {
+                scale: 0,
+                opacity: 0,
+                duration: 0.5,
+                ease: 'power2.inOut',
+            });
+            return;
+        }
+
+        // 3. Home page: grow in, then keep breathing
+        gsap.timeline({ delay: 1 })
+            .to(el, {
+                scale: 1,
+                opacity: 1,
+                duration: 1.5,
+                ease: 'sine.inOut',
+            })
+            .to(el, {
+                scale: () => gsap.utils.random(1.2, 1.6),
+                rotation: () => gsap.utils.random(-360, 360),
+                duration: () => gsap.utils.random(1.5, 2),
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+                repeatRefresh: true,
+            });
+    }, { dependencies: [loaded, isHome] });
 
     return (
-        <>
-            <div className={styles.blur_container}>
-                {/* <div ref={WhiteBlue} className={`${styles.radial_blur} ${styles.blur}`}></div> */}
-                <div ref={ColorBlur} className={`${styles.colour_blur} ${styles.blur}`}></div>
-            </div>
-        </>
-    )
+        <div className={styles.blur_container}>
+            <div ref={WhiteBlue} className={`${styles.radial_blur} ${styles.blur}`}></div>
+            <div ref={colorBlur} className={`${styles.colour_blur} ${styles.blur}`} />
+        </div>
+    );
 }
